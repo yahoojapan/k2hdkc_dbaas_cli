@@ -416,7 +416,7 @@ elif [ "${K2HR3CLI_SUBCOMMAND}" = "${_DATABASE_COMMAND_SUB_CREATE}" ]; then
 	#
 	# Make String Resource/Keys Paramter
 	#
-	_DATABASE_CONFIG_FILE_TMP="/tmp/.k2hdkc_dbaas_resource_$$.templ"
+	_DATABASE_CONFIG_FILE_TMP=$(mktemp "/tmp/.k2hdkc_dbaas_resource_$$_XXXXXXXX.templ") || exit 1
 	_DATABASE_RESOURCE_DATE=$(date)
 	sed -e "s/__K2HDKC_DBAAS_CLI_DATE__/${_DATABASE_RESOURCE_DATE}/g" -e "s/__K2HDKC_DBAAS_CLI_TENANT_NAME__/${_DATABASE_TENANT_NAME}/g" -e "s/__K2HDKC_DBAAS_CLI_CLUSTER_NAME__/${K2HR3CLI_DBAAS_CLUSTER_NAME}/g" "${_DATABASE_CONFIG_FILE}" > "${_DATABASE_CONFIG_FILE_TMP}" 2>/dev/null
 
